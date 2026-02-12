@@ -1,0 +1,20 @@
+{"event": "OP", "t": 1, "op": "BEGIN", "result": "OK", "step": 1}
+{"event": "OP", "t": 2, "op": "BEGIN", "result": "OK", "step": 2}
+{"event": "OP", "t": 1, "op": "R", "result": "OK", "item": "A", "value": 100, "step": 3}
+{"event": "LOCK", "item": "A", "grant": "S", "to": 1, "step": 4}
+{"event": "OP", "t": 1, "op": "W", "result": "OK", "item": "A", "value": 90, "step": 5}
+{"event": "LOCK", "item": "A", "grant": "X", "to": 1, "upgrade": true, "step": 6}
+{"event": "WRITE", "t": 1, "item": "A", "value": 90, "durable": false, "step": 7}
+{"event": "OP", "t": 2, "op": "W", "result": "BLOCKED", "item": "A", "value": 80, "why": "waiting for X(A); blocked by [1]", "step": 8}
+{"event": "OP", "t": 1, "op": "COMMIT", "result": "OK", "step": 9}
+{"event": "WRITE", "t": 1, "item": "A", "value": 90, "durable": true, "step": 10}
+{"event": "UNLOCK", "item": "A", "from": 1, "step": 11}
+{"event": "LOCK", "item": "A", "grant": "X", "to": 2, "step": 12}
+{"event": "UNBLOCK", "t": 2, "op": "LOCK", "item": "A", "mode": "X", "step": 13}
+{"event": "COMMIT", "t": 1, "step": 14}
+{"event": "OP", "t": 2, "op": "W", "result": "OK", "item": "A", "value": 80, "step": 15}
+{"event": "WRITE", "t": 2, "item": "A", "value": 80, "durable": false, "step": 16}
+{"event": "OP", "t": 2, "op": "COMMIT", "result": "OK", "step": 17}
+{"event": "WRITE", "t": 2, "item": "A", "value": 80, "durable": true, "step": 18}
+{"event": "UNLOCK", "item": "A", "from": 2, "step": 19}
+{"event": "COMMIT", "t": 2, "step": 20}
